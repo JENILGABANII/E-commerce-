@@ -1,0 +1,471 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sparkera Store — Mobiles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+    <style>
+      /* Professional Mobiles Page Styles (aligned to electronics.html) */
+      .mobiles-header {background: linear-gradient(135deg, #0b5ed7 0%, #4f8bff 100%); padding: 3rem 0; color: white; margin-bottom: 2rem;}
+      .product-carousel {position: relative; height: 250px; overflow: hidden; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #f8fafc, #fff);} 
+      .carousel-inner {height: 100%;}
+      .carousel-item {height: 100%;}
+      .carousel-item img {width: 100%; height: 100%; object-fit: cover; padding: 1rem;}
+      .carousel-control-prev, .carousel-control-next {width: 40px; height: 40px; background: rgba(11,61,145,0.7); border-radius: 50%; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity .3s ease;}
+      .product-card:hover .carousel-control-prev, .product-card:hover .carousel-control-next {opacity: 1;}
+      .carousel-control-prev {left: 10px;} .carousel-control-next {right: 10px;}
+      .carousel-indicators {bottom: 10px; margin: 0;}
+      .carousel-indicators button {width: 8px; height: 8px; border-radius: 50%; background-color: rgba(11,61,145,0.5); border: none;}
+      .carousel-indicators button.active {background-color: #0b5ed7;}
+      .product-card {border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.06); transition: all .3s ease; height: 100%; border: 1px solid rgba(15,23,42,0.04);} 
+      .product-card:hover {transform: translateY(-8px); box-shadow: 0 12px 28px rgba(15,23,42,0.12);} 
+      .product-badge {position: absolute; top: 15px; left: 15px; background: #ff7a00; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 10;}
+      .rating-stars {color: #ffc107; font-size: 14px;}
+      .filter-section {background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15,23,42,0.04); margin-bottom: 1.5rem;}
+      .filter-title {font-weight: 600; margin-bottom: 1rem; color: #0b3d91;}
+      .price-tag {font-size: 1.5rem; font-weight: 700; color: #0b5ed7;}
+      .original-price {text-decoration: line-through; color: #6c757d; font-size: 1rem; margin-left: 8px;}
+      .discount-badge {background: #28a745; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-left: 8px;}
+      .product-specs {font-size: 13px; color: #6c757d; margin-bottom: .5rem;}
+      .btn-add-cart {background: #0b5ed7; color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-weight: 600; transition: all .3s ease;}
+      .btn-add-cart:hover {background: #08306c; transform: scale(1.05);} 
+      .btn-wishlist {background: transparent; border: 2px solid #0b5ed7; color: #0b5ed7; padding: 8px; border-radius: 8px; transition: all .3s ease;}
+      .btn-wishlist:hover {background: #0b5ed7; color: #fff;}
+    </style>
+  </head>
+  <body>
+    <!-- Top navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">Sparkera Store</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <form class="d-flex ms-3 me-auto" th:action="@{/search}" method="get">
+            <div class="input-group">
+              <input class="form-control" name="q" placeholder="Search mobiles..." aria-label="Search">
+              <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+            </div>
+          </form>
+          <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold" th:href="@{/mobiles}">Mobiles</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/electronics}">Electronics</a></li>
+            <li class="nav-item me-2"><a class="nav-link" th:href="@{/cart}"><i class="bi bi-bag"></i> <span class="badge bg-primary">2</span></a></li>
+            <li class="nav-item me-2"><a class="nav-link" th:href="@{/register}"><i class="bi bi-person-circle"></i> Sign in</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="mobiles-header">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb text-white-50">
+            <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Mobiles</li>
+          </ol>
+        </nav>
+        <h1 class="display-5 fw-bold mb-2">Premium Smartphones</h1>
+        <p class="lead mb-0">Explore flagship phones and top-rated mobile devices</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+      <div class="row">
+        <!-- Sidebar Filters -->
+        <aside class="col-lg-3">
+          <div class="filter-section">
+            <h6 class="filter-title">Platforms</h6>
+            <div class="list-group list-group-flush">
+              <a class="list-group-item list-group-item-action border-0" href="#">All Phones</a>
+              <a class="list-group-item list-group-item-action border-0" href="#">Android</a>
+              <a class="list-group-item list-group-item-action border-0" href="#">iOS</a>
+              <a class="list-group-item list-group-item-action border-0" href="#">Accessories</a>
+            </div>
+          </div>
+          <div class="filter-section">
+            <h6 class="filter-title">Brands</h6>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="apple"><label class="form-check-label" for="apple">Apple</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="samsung"><label class="form-check-label" for="samsung">Samsung</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="oneplus"><label class="form-check-label" for="oneplus">OnePlus</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="google"><label class="form-check-label" for="google">Google</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="xiaomi"><label class="form-check-label" for="xiaomi">Xiaomi</label></div>
+          </div>
+          <div class="filter-section">
+            <h6 class="filter-title">Price Range</h6>
+            <input type="range" class="form-range" min="0" max="3000" step="50" id="priceRange">
+            <div class="d-flex justify-content-between small text-muted"><span>$0</span><span>$3,000</span></div>
+          </div>
+          <div class="filter-section">
+            <h6 class="filter-title">Customer Rating</h6>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="rating5"><label class="form-check-label" for="rating5"><span class="rating-stars">★★★★★</span> 5 Stars</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="rating4"><label class="form-check-label" for="rating4"><span class="rating-stars">★★★★</span> 4 & Up</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="rating3"><label class="form-check-label" for="rating3"><span class="rating-stars">★★★</span> 3 & Up</label></div>
+          </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <section class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="mb-0">All Phones</h5>
+              <small class="text-muted">Showing 1-9 of 96 results</small>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <small class="text-muted">Sort by:</small>
+              <select class="form-select form-select-sm" style="width: auto;">
+                <option>Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Best Rating</option>
+                <option>Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- Product 1: iPhone 15 Pro -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge">Featured</div>
+                <div id="mcarousel1" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel1" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel1" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel1" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&h=400&fit=crop" alt="iPhone 15 Pro"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1678652197831-2d180705cd2c?w=500&h=400&fit=crop" alt="iPhone 15 Pro"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1663499482523-1c0d6a509c7c?w=500&h=400&fit=crop" alt="iPhone 15 Pro"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel1" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel1" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Apple</div>
+                  <h6 class="fw-bold mb-1">iPhone 15 Pro</h6>
+                  <div class="product-specs">A17 Pro • 6.1" • 128GB</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.9)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$999</span><span class="original-price">$1099</span><span class="discount-badge">9% OFF</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=201,name='iPhone15Pro',price=999)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 2: Galaxy S23 Ultra -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#28a745;">Best Seller</div>
+                <div id="mcarousel2" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel2" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel2" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel2" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500&h=400&fit=crop" alt="Galaxy S23 Ultra"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?w=500&h=400&fit=crop" alt="Galaxy S23 Ultra"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&h=400&fit=crop" alt="Galaxy S23 Ultra"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel2" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel2" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Samsung</div>
+                  <h6 class="fw-bold mb-1">Galaxy S23 Ultra</h6>
+                  <div class="product-specs">Snapdragon 8 Gen 2 • 6.8" • 256GB</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.8)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$1199</span><span class="original-price">$1299</span><span class="discount-badge">8% OFF</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=301,name='GalaxyS23Ultra',price=1199)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 3: OnePlus 12 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#dc3545;">Hot Deal</div>
+                <div id="mcarousel3" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel3" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel3" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel3" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=500&h=400&fit=crop" alt="OnePlus 12"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1605923977392-d2a0329ce44e?w=500&h=400&fit=crop" alt="OnePlus 12"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1592286927505-67d0646e0385?w=500&h=400&fit=crop" alt="OnePlus 12"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel3" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel3" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">OnePlus</div>
+                  <h6 class="fw-bold mb-1">OnePlus 12</h6>
+                  <div class="product-specs">Snapdragon 8 Gen 3 • 6.7" • 256GB</div>
+                  <div class="rating-stars mb-2">★★★★☆ <span class="text-muted small">(4.7)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$799</span><span class="original-price">$899</span><span class="discount-badge">11% OFF</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=401,name='OnePlus12',price=799)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 4: Pixel 8 Pro -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div id="mcarousel4" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel4" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel4" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel4" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&h=400&fit=crop" alt="Pixel 8 Pro"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1577563903314-5d5f5be8ee05?w=500&h=400&fit=crop" alt="Pixel 8 Pro"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&h=400&fit=crop" alt="Pixel 8 Pro"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel4" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel4" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Google</div>
+                  <h6 class="fw-bold mb-1">Pixel 8 Pro</h6>
+                  <div class="product-specs">Tensor G3 • 6.7" • 128GB</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.8)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$999</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=501,name='Pixel8Pro',price=999)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 5: Xiaomi 13 Pro -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#6f42c1;">New Arrival</div>
+                <div id="mcarousel5" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel5" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel5" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel5" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1592286927505-67d0646e0385?w=500&h=400&fit=crop" alt="Xiaomi 13 Pro"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1605923977392-d2a0329ce44e?w=500&h=400&fit=crop" alt="Xiaomi 13 Pro"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=500&h=400&fit=crop" alt="Xiaomi 13 Pro"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel5" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel5" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Xiaomi</div>
+                  <h6 class="fw-bold mb-1">Xiaomi 13 Pro</h6>
+                  <div class="product-specs">Snapdragon 8 Gen 2 • 6.73" • 256GB</div>
+                  <div class="rating-stars mb-2">★★★★☆ <span class="text-muted small">(4.7)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$899</span><span class="original-price">$999</span><span class="discount-badge">10% OFF</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=601,name='Xiaomi13Pro',price=899)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 6: Xperia 1 V -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div id="mcarousel6" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel6" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel6" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel6" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=400&fit=crop" alt="Xperia 1 V"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=500&h=400&fit=crop" alt="Xperia 1 V"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=500&h=400&fit=crop" alt="Xperia 1 V"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel6" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel6" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Sony</div>
+                  <h6 class="fw-bold mb-1">Xperia 1 V</h6>
+                  <div class="product-specs">4K OLED • Triple Camera • 256GB</div>
+                  <div class="rating-stars mb-2">★★★★☆ <span class="text-muted small">(4.6)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$999</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=702,name='Xperia1V',price=999)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 7: iPhone SE (3rd Gen) -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#28a745;">Best Value</div>
+                <div id="mcarousel7" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel7" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel7" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel7" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500&h=400&fit=crop" alt="iPhone SE"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1495909772239-9c3c9cf75b3f?w=500&h=400&fit=crop" alt="iPhone SE"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1525398186230-3e52169dc3bb?w=500&h=400&fit=crop" alt="iPhone SE"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel7" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel7" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Apple</div>
+                  <h6 class="fw-bold mb-1">iPhone SE (3rd Gen)</h6>
+                  <div class="product-specs">A15 Bionic • 4.7" • 64GB</div>
+                  <div class="rating-stars mb-2">★★★★☆ <span class="text-muted small">(4.5)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$429</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=204,name='iPhoneSE3',price=429)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 8: Galaxy Z Flip5 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div id="mcarousel8" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel8" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel8" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel8" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1519167372227-47b51a9b47bf?w=500&h=400&fit=crop" alt="Galaxy Z Flip5"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=500&h=400&fit=crop" alt="Galaxy Z Flip5"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?w=500&h=400&fit=crop" alt="Galaxy Z Flip5"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel8" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel8" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Samsung</div>
+                  <h6 class="fw-bold mb-1">Galaxy Z Flip5</h6>
+                  <div class="product-specs">Foldable • 6.7" • 256GB</div>
+                  <div class="rating-stars mb-2">★★★★☆ <span class="text-muted small">(4.6)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$899</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=303,name='GalaxyZFlip5',price=899)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 9: Nothing Phone (2) -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#dc3545;">Hot Deal</div>
+                <div id="mcarousel9" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mcarousel9" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mcarousel9" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mcarousel9" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&h=400&fit=crop" alt="Nothing Phone 2"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500&h=400&fit=crop" alt="Nothing Phone 2"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&h=400&fit=crop" alt="Nothing Phone 2"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#mcarousel9" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#mcarousel9" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Nothing</div>
+                  <h6 class="fw-bold mb-1">Nothing Phone (2)</h6>
+                  <div class="product-specs">Glyph Interface • 6.7" • 256GB</div>
+                  <div class="rating-stars mb-2">★★★★☆ <span class="text-muted small">(4.6)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$699</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=905,name='NothingPhone2',price=699)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Pagination -->
+          <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled"><a class="page-link">Previous</a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">4</a></li>
+              <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+    </div>
+
+    <!-- Footer (same style as electronics) -->
+    <footer class="bg-dark text-white py-4 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <h5 class="fw-bold">Sparkera Store</h5>
+            <p class="small text-white-50">Your trusted destination for premium smartphones.</p>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h6>Quick Links</h6>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-white-50 text-decoration-none">About Us</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Contact</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Shipping Policy</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Returns</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h6>Follow Us</h6>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-white-50"><i class="bi bi-facebook fs-4"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-twitter fs-4"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-instagram fs-4"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-youtube fs-4"></i></a>
+            </div>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center small text-white-50">© 2025 Sparkera Store. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

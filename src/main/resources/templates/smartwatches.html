@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sparkera Store — Smartwatches</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .hero { background: linear-gradient(135deg, #14b8a6 0%, #2563eb 100%); color: white; border-radius: 1rem; overflow: hidden; }
+        .hero img { max-width: 100%; border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .product-card { border: 1px solid #e2e8f0; border-radius: 0.9rem; overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease; background: #fff; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+        .product-img { height: 220px; object-fit: cover; width: 100%; background: #f1f5f9; }
+        .badge-chip { background: rgba(20,184,166,0.16); color: #0f766e; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-light bg-white shadow-sm mb-4">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a class="navbar-brand fw-bold" th:href="@{/}">Sparkera Store</a>
+        <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-outline-primary btn-sm" th:href="@{/cart}"><i class="bi bi-bag me-1"></i>Cart</a>
+            <a class="btn btn-primary btn-sm" th:href="@{/login}"><i class="bi bi-person-circle me-1"></i>Account</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    <section class="hero p-4 p-lg-5 mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <span class="badge badge-chip mb-3">Health & lifestyle</span>
+                <h1 class="display-5 fw-bold mb-3">Smartwatches that keep up</h1>
+                <p class="lead text-white-75 mb-4">Track workouts, sleep, and notifications with vivid displays, GPS, and week-long battery.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a class="btn btn-light btn-lg" th:href="@{/cart}"><i class="bi bi-activity me-2"></i>Shop wellness picks</a>
+                    <a class="btn btn-outline-light btn-lg" th:href="@{/electronics}">Explore gadgets</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80" alt="Smartwatch showcase">
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Featured smartwatches</h2>
+                <p class="text-muted mb-0">Purpose-built for fitness, style, and productivity</p>
+            </div>
+            <div class="d-flex gap-2">
+                <span class="badge bg-primary-subtle text-primary">Water resistant</span>
+                <span class="badge bg-success-subtle text-success">Extended battery</span>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="product-card h-100">
+                    <img class="product-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Black smartwatch">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-primary">New</span>
+                            <i class="bi bi-heart text-muted"></i>
+                        </div>
+                        <h6 class="fw-semibold mb-1">PulseTrack Pro</h6>
+                        <p class="text-muted small mb-2">AMOLED | SpO2 | GPS</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">$249</span>
+                            <button class="btn btn-sm btn-outline-primary">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="product-card h-100">
+                    <img class="product-img" src="https://images.unsplash.com/photo-1523473827532-0267b7b1aef2?auto=format&fit=crop&w=900&q=80" alt="Smartwatch with blue strap">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success">Top Rated</span>
+                            <i class="bi bi-heart text-muted"></i>
+                        </div>
+                        <h6 class="fw-semibold mb-1">Wave Active</h6>
+                        <p class="text-muted small mb-2">Swimproof | 7-day battery</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">$199</span>
+                            <button class="btn btn-sm btn-outline-primary">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="product-card h-100">
+                    <img class="product-img" src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?auto=format&fit=crop&w=900&q=80" alt="Smartwatch on wooden surface">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-warning text-dark">Style</span>
+                            <i class="bi bi-heart text-muted"></i>
+                        </div>
+                        <h6 class="fw-semibold mb-1">Luxe Steel</h6>
+                        <p class="text-muted small mb-2">Stainless | NFC payments</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">$329</span>
+                            <button class="btn btn-sm btn-outline-primary">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="product-card h-100">
+                    <img class="product-img" src="https://images.unsplash.com/photo-1523475472560-d2df97ec485c?auto=format&fit=crop&w=900&q=80" alt="Smartwatch closeup">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-info text-dark">Fitness</span>
+                            <i class="bi bi-heart text-muted"></i>
+                        </div>
+                        <h6 class="fw-semibold mb-1">FitLoop Edge</h6>
+                        <p class="text-muted small mb-2">Advanced workout modes</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">$219</span>
+                            <button class="btn btn-sm btn-outline-primary">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="bg-dark text-white py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div class="small text-white-50">Stay active. Stay connected.</div>
+        <div class="small">© <span th:text="${T(java.time.Year).now().value}"></span> Sparkera Store</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

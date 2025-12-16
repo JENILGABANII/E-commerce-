@@ -1,0 +1,173 @@
+/* (Reverted product-card button sizing to restore original look) */
+:root{
+  /* Professional palette: deep navy + warm orange + teal accent */
+  --brand: #0b3d91;      /* deep navy */
+  --accent: #ff7a00;     /* warm orange */
+  --accent-2: #00a9a5;   /* teal accent for subtle highlights */
+  --muted: #6c757d;
+  --bg: #f6f7fb;
+  --card: #ffffff;
+}
+*{box-sizing:border-box}
+html,body{height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:#212529}
+a{text-decoration:none}
+
+.navbar-brand{letter-spacing:.2px}
+.hero{background:linear-gradient(135deg, #0b5ed733 0%, #0d6efd33 100%);min-height:56vh;display:flex;align-items:center}
+.hero .display-5{letter-spacing: -0.5px}
+
+.mockup{display:flex;justify-content:center;align-items:center}
+.product-mock{background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+.img-placeholder{background:linear-gradient(180deg,#e9eefb,#f6f9ff);height:86px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.02)}
+
+.img-placeholder.small{height:140px;border-radius:6px;background:linear-gradient(180deg,#f4f6fb,#fff)}
+.card.product-mock .card-body{color:#fff}
+
+.feature-card{background:var(--card);border-radius:12px;transition:transform .16s ease,box-shadow .16s ease}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(15,23,42,0.06)}
+.feature-icon{font-size:28px;color:var(--accent)}
+
+.product-card{border-radius:10px;overflow:hidden}
+.product-card .img-placeholder.small{height:140px;background:linear-gradient(180deg,#f1f3f6,#ffffff)}
+
+.cart-badge{position:absolute;top:-6px;right:-6px;background:var(--brand);color:#fff;border-radius:10px;padding:2px 6px;font-size:11px}
+
+footer{background:transparent}
+
+/* Responsive tweaks */
+@media (max-width:991px){
+  .hero{min-height:48vh}
+  .img-placeholder.small{height:120px}
+}
+
+/* Small polish */
+.navbar{background:transparent}
+.navbar .nav-link{color:var(--muted)}
+.navbar .nav-link.active{color:var(--brand);font-weight:600}
+
+.product-card .card-body{padding:1rem}
+
+/* New styles for redesigned homepage */
+.hero{background:linear-gradient(135deg,#0b5ed7 0%, #4f8bff 60%);min-height:62vh;display:flex;align-items:center;color:white}
+.hero .display-4{font-weight:700}
+.hero-mockup{background:transparent}
+.mock-img{width:110px;height:110px;background:linear-gradient(180deg,#eef4ff,#ffffff);border-radius:12px}
+
+.cat-card{background:linear-gradient(180deg,#ffffff,#fbfdff);border-radius:12px;border:1px solid rgba(15,23,42,0.04)}
+.cat-icon{font-size:22px;color:var(--brand)}
+
+.product-image{height:160px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid rgba(0,0,0,0.03)}
+
+.feature-card{background:var(--card);border-radius:12px;transition:transform .16s ease,box-shadow .16s ease}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(15,23,42,0.06)}
+.feature-icon{font-size:28px;color:var(--brand)}
+
+.hero .btn-outline-light{border-color:rgba(255,255,255,0.18)}
+
+/* Buttons and primary accents */
+.btn-primary{background:var(--brand);border-color:var(--brand);box-shadow:none}
+.btn-primary:hover{background:#08306c;border-color:#08306c}
+.btn-outline-primary{color:var(--brand);border-color:var(--brand)}
+.btn-outline-primary:hover{background:var(--brand);color:#fff}
+
+/* Cart badge using warm accent */
+.cart-badge{background:var(--accent);color:#fff;border-radius:10px;padding:2px 6px;font-size:11px}
+
+/* Promo banner gradient tuned to brand */
+.promo-banner.bg-gradient{background:linear-gradient(90deg,var(--brand) 0%, #2f66d9 45%, var(--accent-2) 100%)}
+
+/* Hero landing uses a refined navy -> teal overlay */
+.hero-landing{background:linear-gradient(180deg,var(--brand) 0%, #2f66d9 40%);min-height:72vh;display:flex;align-items:center;position:relative;color:#fff}
+.hero-landing .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,61,145,0.72),rgba(0,169,165,0.22));backdrop-filter:blur(0px)}
+
+/* Logo placeholder styling */
+.navbar-brand img{background:linear-gradient(135deg,var(--brand),var(--accent));padding:6px;border-radius:8px}
+
+/* Category card accent */
+.cat-card{border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,0.04);transition:transform .12s ease;border:1px solid rgba(11,61,145,0.06)}
+.cat-card:hover{transform:translateY(-6px);border-color:rgba(255,122,0,0.12)}
+
+/* Product card accent and hover */
+.product-card{border-radius:10px;overflow:hidden;border:1px solid rgba(15,23,42,0.04)}
+.product-card .card-body .fw-semibold{color:var(--brand)}
+.product-card .btn-outline-primary{border-color:var(--brand);color:var(--brand)}
+.product-card .btn-outline-primary:hover{background:var(--brand);color:#fff}
+
+/* Login modal refinement */
+.modal-content{border-radius:12px}
+
+/* Small polish */
+@media (max-width:991px){
+  .hero{min-height:44vh}
+  .mock-img{display:none}
+}
+
+/* Index page specific styles */
+.hero-landing{background:linear-gradient(180deg,#0b5ed7 0%,#4f8bff 60%);min-height:72vh;display:flex;align-items:center;position:relative;color:#fff}
+.hero-landing .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,39,107,0.55),rgba(79,139,255,0.3));backdrop-filter:blur(0px)}
+.product-image-lg{height:180px;background:linear-gradient(180deg,#eef4ff,#ffffff);border-bottom:1px solid rgba(0,0,0,0.04)}
+.collection-image{height:180px;background:linear-gradient(180deg,#ffffff,#f8f9fb);border-bottom:1px solid rgba(0,0,0,0.04)}
+.partner-logo{width:120px;height:40px;background:linear-gradient(180deg,#f4f6fb,#fff);border-radius:6px;box-shadow:0 4px 12px rgba(15,23,42,0.04)}
+
+.product-image, .product-image-lg{background-image:linear-gradient(135deg,#f7fbff,#fff)}
+
+/* Polished card hover */
+.card:hover{transform:translateY(-6px);transition:transform .18s ease}
+
+@media (max-width:767px){
+  .hero-landing{min-height:48vh;padding-top:3rem;padding-bottom:3rem}
+}
+
+/* New styles for professional landing page */
+.promo-banner{border-radius:12px;overflow:hidden}
+.promo-banner.bg-gradient{background:linear-gradient(90deg,#0b5ed7 0%, #4f8bff 60%)}
+.promo-banner .btn{min-width:140px}
+.banner-card{min-height:90px}
+.cat-card{border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,0.04);transition:transform .12s ease}
+.cat-card:hover{transform:translateY(-6px)}
+.product-card .product-image{height:160px;background-size:cover;background-position:center}
+.cart-badge{position:absolute;top:-6px;right:-6px;background:var(--brand);color:#fff;border-radius:10px;padding:2px 6px;font-size:11px}
+
+/* Mega menu tweaks */
+.dropdown-menu p{margin-bottom:0}
+.dropdown-menu a{color:var(--muted)}
+
+/* Responsive behavior */
+@media (max-width:991px){
+  .promo-banner .d-none.d-lg-block{display:none !important}
+}
+
+/* Mobiles page specific styles */
+.filter-sidebar .list-group-item{cursor:pointer}
+.product-card{border-radius:12px;overflow:hidden;border:1px solid rgba(15,23,42,0.04)}
+.product-image{height:160px;background-size:cover;background-position:center;border-bottom:1px solid rgba(0,0,0,0.03)}
+.product-card .card-body{padding:12px}
+.breadcrumb{background:transparent;padding:0}
+.pagination .page-link{border-radius:8px}
+
+/* Page background: set a consistent light-gray across all templates */
+html, body { background-color: #f6f7fb !important; }
+
+/* Additional Flipkart-like header/navigation and layout rules */
+.fk-header{background:#2874f0}
+.fk-header .fk-top{padding:12px 0;display:flex;align-items:center;gap:18px}
+.fk-logo img{width:44px;height:44px;border-radius:6px;object-fit:cover}
+.fk-search .input-group{max-width:480px;margin:0 12px;flex:0 1 480px}
+.btn-search{background:#ffffff;color:#2874f0;border:0;padding:.38rem .7rem;border-radius:6px}
+.fk-actions .fk-cart{font-size:1.15rem;color:#fff}
+.fk-actions .btn-outline-light{border-color:rgba(255,255,255,0.18);color:#fff;padding:.35rem .6rem;font-size:.95rem}
+.fk-actions .btn-primary{padding:.38rem .7rem;font-size:.95rem}
+.fk-actions .text-white{color:#fff}
+.fk-actions a{color:#fff}
+.fk-nav{padding:.6rem 0}
+.fk-nav .nav-link{color:#333;margin-right:8px;padding:.25rem .5rem}
+.fk-hero .hero-main h1{font-size:2.1rem}
+.deal-row .deal-card{min-width:200px}
+.product-card{border-radius:8px;overflow:hidden}
+.product-card .product-image{background-size:contain;background-position:center}
+.product-card .card-body{padding:12px}
+
+@media (max-width:768px){
+  .fk-search .input-group{max-width:100%}
+  .fk-actions .text-white{display:none}
+}

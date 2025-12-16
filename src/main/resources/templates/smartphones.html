@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sparkera Store — Smartphones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .hero { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); color: white; border-radius: 1rem; overflow: hidden; }
+        .hero img { max-width: 100%; border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .product-card { border: 1px solid #e2e8f0; border-radius: 0.9rem; overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease; background: #fff; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+        .product-img { height: 220px; object-fit: cover; width: 100%; background: #f1f5f9; }
+        .badge-chip { background: rgba(37,99,235,0.12); color: #1d4ed8; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-light bg-white shadow-sm mb-4">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a class="navbar-brand fw-bold" th:href="@{/}">Sparkera Store</a>
+        <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-outline-primary btn-sm" th:href="@{/cart}"><i class="bi bi-bag me-1"></i>Cart</a>
+            <a class="btn btn-primary btn-sm" th:href="@{/login}"><i class="bi bi-person-circle me-1"></i>Account</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    <section class="hero p-4 p-lg-5 mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <span class="badge badge-chip mb-3">Flagship picks</span>
+                <h1 class="display-5 fw-bold mb-3">Smartphones that feel premium</h1>
+                <p class="lead text-white-75 mb-4">Curated iOS and Android devices with vibrant displays, pro cameras, and all-day battery life.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a class="btn btn-light btn-lg" th:href="@{/cart}"><i class="bi bi-lightning-charge me-2"></i>Grab the best deals</a>
+                    <a class="btn btn-outline-light btn-lg" th:href="@{/mobiles}">Compare all phones</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80" alt="Smartphone showcase">
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Featured smartphones</h2>
+                <p class="text-muted mb-0">Hand-picked devices with stellar reviews</p>
+            </div>
+            <div class="d-flex gap-2">
+                <span class="badge bg-primary-subtle text-primary">Free express delivery</span>
+                <span class="badge bg-success-subtle text-success">Warranty included</span>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="product-card h-100">
+                    <img class="product-img" src="https://images.unsplash.com/photo-1512499617640-c2f999098c01?auto=format&fit=crop&w=800&q=80" alt="Phone with sleek display">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-primary">New</span>
+                            <i class="bi bi-heart text-muted"></i>
+                        </div>
+                        <h6 class="fw-semibold mb-1">Aero X1 Pro</h6>
+                        <p class="text-muted small mb-2">AMOLED | 120Hz | 256GB</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">$899</span>
+                            <button class="btn btn-sm btn-outline-primary">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="product-card h-100">
+                    <img class="product-img" src="https://images.unsplash.com/photo-1557180295-76eee20ae8aa?auto=format&fit=crop&w=800&q=80" alt="Minimal smartphone on desk">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success">Top Rated</span>
+                            <i class="bi bi-heart text-muted"></i>
+                        </div>
+                        <h6 class="fw-semibold mb-1">Lumina S Max</h6>
+                        <p class="text-muted small mb-2">Triple camera | 5G ready</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">$749</span>
+                            <button class="btn btn-sm btn-outline-primary">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="product-card h-100">
+                    <img class="product-img" src="https://images.unsplash.com/photo-1483478550801-ceba5fe50e8e?auto=format&fit=crop&w=800&q=80" alt="Phone camera closeup">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-warning text-dark">Camera pick</span>
+                            <i class="bi bi-heart text-muted"></i>
+                        </div>
+                        <h6 class="fw-semibold mb-1">Pixelia Capture+</h6>
+                        <p class="text-muted small mb-2">50MP main | Night mode</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">$679</span>
+                            <button class="btn btn-sm btn-outline-primary">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="product-card h-100">
+                    <img class="product-img" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" alt="Phone with gradient finish">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-info text-dark">Bestseller</span>
+                            <i class="bi bi-heart text-muted"></i>
+                        </div>
+                        <h6 class="fw-semibold mb-1">Nova Gradient</h6>
+                        <p class="text-muted small mb-2">Fast charging | 8GB RAM</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">$599</span>
+                            <button class="btn btn-sm btn-outline-primary">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="bg-dark text-white py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div class="small text-white-50">Curated tech. Fast delivery. Easy returns.</div>
+        <div class="small">© <span th:text="${T(java.time.Year).now().value}"></span> Sparkera Store</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

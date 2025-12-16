@@ -1,0 +1,199 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sparkera Store — Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+    <style>
+      /* Reuse the mobiles look for fashion page */
+      .mobiles-header {background: linear-gradient(135deg, #0b5ed7 0%, #4f8bff 100%); padding: 3rem 0; color: white; margin-bottom: 2rem;}
+      .product-carousel {position: relative; height: 250px; overflow: hidden; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #f8fafc, #fff);} 
+      .carousel-inner {height: 100%;}
+      .carousel-item {height: 100%;}
+      .carousel-item img {width: 100%; height: 100%; object-fit: cover; padding: 1rem;}
+      .carousel-control-prev, .carousel-control-next {width: 40px; height: 40px; background: rgba(11,61,145,0.7); border-radius: 50%; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity .3s ease;}
+      .product-card:hover .carousel-control-prev, .product-card:hover .carousel-control-next {opacity: 1;}
+      .carousel-control-prev {left: 10px;} .carousel-control-next {right: 10px;}
+      .carousel-indicators {bottom: 10px; margin: 0;}
+      .carousel-indicators button {width: 8px; height: 8px; border-radius: 50%; background-color: rgba(11,61,145,0.5); border: none;}
+      .carousel-indicators button.active {background-color: #0b5ed7;}
+      .product-card {border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.06); transition: all .3s ease; height: 100%; border: 1px solid rgba(15,23,42,0.04);} 
+      .product-card:hover {transform: translateY(-8px); box-shadow: 0 12px 28px rgba(15,23,42,0.12);} 
+      .product-badge {position: absolute; top: 15px; left: 15px; background: #ff7a00; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 10;}
+      .rating-stars {color: #ffc107; font-size: 14px;}
+      .price-tag {font-size: 1.4rem; font-weight: 700; color: #0b5ed7;}
+      .original-price {text-decoration: line-through; color: #6c757d; font-size: 1rem; margin-left: 8px;}
+      .discount-badge {background: #28a745; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-left: 8px;}
+      .product-specs {font-size: 13px; color: #6c757d; margin-bottom: .5rem;}
+      .btn-add-cart {background: #0b5ed7; color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-weight: 600; transition: all .3s ease;}
+      .btn-add-cart:hover {background: #08306c; transform: scale(1.05);} 
+      .btn-wishlist {background: transparent; border: 2px solid #0b5ed7; color: #0b5ed7; padding: 8px; border-radius: 8px; transition: all .3s ease;}
+      .btn-wishlist:hover {background: #0b5ed7; color: #fff;}
+    </style>
+  </head>
+  <body>
+    <!-- Top navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">Sparkera Store</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <form class="d-flex ms-3 me-auto" th:action="@{/search}" method="get">
+            <div class="input-group">
+              <input class="form-control" name="q" placeholder="Search fashion..." aria-label="Search">
+              <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+            </div>
+          </form>
+          <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/mobiles}">Mobiles</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/electronics}">Electronics</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold" th:href="@{/fashion}">Fashion</a></li>
+            <li class="nav-item me-2"><a class="nav-link" th:href="@{/cart}"><i class="bi bi-bag"></i></a></li>
+            <li class="nav-item me-2"><a class="nav-link" th:href="@{/register}"><i class="bi bi-person-circle"></i> Sign in</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="mobiles-header">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb text-white-50">
+            <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Fashion</li>
+          </ol>
+        </nav>
+        <h1 class="display-5 fw-bold mb-2">Trending Fashion</h1>
+        <p class="lead mb-0">Latest apparel picks curated for you</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h5 class="mb-0">Featured Looks</h5>
+          <small class="text-muted">Handpicked outfits with premium quality</small>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+          <small class="text-muted">Sort by:</small>
+          <select class="form-select form-select-sm" style="width: auto;">
+            <option>Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Best Rating</option>
+            <option>Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Product 1: Summer Dress -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card product-card">
+            <div class="product-badge">New</div>
+            <div id="fcarousel1" class="carousel slide product-carousel" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#fcarousel1" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#fcarousel1" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#fcarousel1" data-bs-slide-to="2"></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1475180098004-ca77a66827be?w=500&h=400&fit=crop" alt="Summer Dress"></div>
+                <div class="carousel-item"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=400&fit=crop" alt="Summer Dress"></div>
+                <div class="carousel-item"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&h=400&fit=crop" alt="Summer Dress"></div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#fcarousel1" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+              <button class="carousel-control-next" type="button" data-bs-target="#fcarousel1" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+            <div class="card-body">
+              <div class="small text-muted">Women</div>
+              <h6 class="fw-bold mb-1">Floral Summer Dress</h6>
+              <div class="product-specs">Lightweight • Breathable • Sizes XS-XL</div>
+              <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.8)</span></div>
+              <div class="d-flex align-items-center mb-3"><span class="price-tag">$79</span><span class="original-price">$99</span><span class="discount-badge">20% OFF</span></div>
+              <div class="d-flex gap-2">
+                <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=901,name='FloralDress',price=79)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Casual Tee -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card product-card">
+            <div class="product-badge" style="background:#28a745;">Best Seller</div>
+            <div id="fcarousel2" class="carousel slide product-carousel" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#fcarousel2" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#fcarousel2" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#fcarousel2" data-bs-slide-to="2"></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&h=400&fit=crop" alt="Casual Tee"></div>
+                <div class="carousel-item"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&h=400&fit=crop" alt="Casual Tee"></div>
+                <div class="carousel-item"><img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&h=400&fit=crop" alt="Casual Tee"></div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#fcarousel2" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+              <button class="carousel-control-next" type="button" data-bs-target="#fcarousel2" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+            <div class="card-body">
+              <div class="small text-muted">Men</div>
+              <h6 class="fw-bold mb-1">Premium Cotton Tee</h6>
+              <div class="product-specs">Ultra-soft • Multiple colors</div>
+              <div class="rating-stars mb-2">★★★★☆ <span class="text-muted small">(4.6)</span></div>
+              <div class="d-flex align-items-center mb-3"><span class="price-tag">$39</span><span class="original-price">$49</span><span class="discount-badge">Save $10</span></div>
+              <div class="d-flex gap-2">
+                <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=902,name='CottonTee',price=39)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Streetwear Set -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card product-card">
+            <div class="product-badge" style="background:#6f42c1;">Limited</div>
+            <div id="fcarousel3" class="carousel slide product-carousel" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#fcarousel3" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#fcarousel3" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#fcarousel3" data-bs-slide-to="2"></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=400&fit=crop" alt="Streetwear"></div>
+                <div class="carousel-item"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=500&h=400&fit=crop" alt="Streetwear"></div>
+                <div class="carousel-item"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=400&fit=crop" alt="Streetwear"></div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#fcarousel3" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+              <button class="carousel-control-next" type="button" data-bs-target="#fcarousel3" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+            <div class="card-body">
+              <div class="small text-muted">Unisex</div>
+              <h6 class="fw-bold mb-1">Urban Streetwear Set</h6>
+              <div class="product-specs">Hoodie + Joggers • Relaxed fit</div>
+              <div class="rating-stars mb-2">★★★★☆ <span class="text-muted small">(4.7)</span></div>
+              <div class="d-flex align-items-center mb-3"><span class="price-tag">$129</span><span class="original-price">$149</span><span class="discount-badge">15% OFF</span></div>
+              <div class="d-flex gap-2">
+                <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=903,name='StreetwearSet',price=129)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

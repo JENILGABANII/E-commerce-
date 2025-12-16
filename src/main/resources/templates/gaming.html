@@ -1,0 +1,473 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sparkera Store — Gaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+    <style>
+      /* Professional Gaming Page Styles (aligned to mobiles.html) */
+      .gaming-header {background: linear-gradient(135deg, #6f42c1 0%, #9b6cd5 100%); padding: 3rem 0; color: white; margin-bottom: 2rem;}
+      .product-carousel {position: relative; height: 250px; overflow: hidden; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #f8fafc, #fff);} 
+      .carousel-inner {height: 100%;}
+      .carousel-item {height: 100%;}
+      .carousel-item img {width: 100%; height: 100%; object-fit: cover; padding: 1rem;}
+      .carousel-control-prev, .carousel-control-next {width: 40px; height: 40px; background: rgba(111,66,193,0.7); border-radius: 50%; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity .3s ease;}
+      .product-card:hover .carousel-control-prev, .product-card:hover .carousel-control-next {opacity: 1;}
+      .carousel-control-prev {left: 10px;} .carousel-control-next {right: 10px;}
+      .carousel-indicators {bottom: 10px; margin: 0;}
+      .carousel-indicators button {width: 8px; height: 8px; border-radius: 50%; background-color: rgba(111,66,193,0.5); border: none;}
+      .carousel-indicators button.active {background-color: #6f42c1;}
+      .product-card {border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.06); transition: all .3s ease; height: 100%; border: 1px solid rgba(15,23,42,0.04);} 
+      .product-card:hover {transform: translateY(-8px); box-shadow: 0 12px 28px rgba(15,23,42,0.12);} 
+      .product-badge {position: absolute; top: 15px; left: 15px; background: #ff7a00; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 10;}
+      .rating-stars {color: #ffc107; font-size: 14px;}
+      .filter-section {background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15,23,42,0.04); margin-bottom: 1.5rem;}
+      .filter-title {font-weight: 600; margin-bottom: 1rem; color: #6f42c1;}
+      .price-tag {font-size: 1.5rem; font-weight: 700; color: #6f42c1;}
+      .original-price {text-decoration: line-through; color: #6c757d; font-size: 1rem; margin-left: 8px;}
+      .discount-badge {background: #dc3545; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-left: 8px;}
+      .product-specs {font-size: 13px; color: #6c757d; margin-bottom: .5rem;}
+      .btn-add-cart {background: #6f42c1; color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-weight: 600; transition: all .3s ease;}
+      .btn-add-cart:hover {background: #5a32a3; transform: scale(1.05);} 
+      .btn-wishlist {background: transparent; border: 2px solid #6f42c1; color: #6f42c1; padding: 8px; border-radius: 8px; transition: all .3s ease;}
+      .btn-wishlist:hover {background: #6f42c1; color: #fff;}
+    </style>
+  </head>
+  <body>
+    <!-- Top navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">Sparkera Store</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <form class="d-flex ms-3 me-auto" th:action="@{/search}" method="get">
+            <div class="input-group">
+              <input class="form-control" name="q" placeholder="Search gaming products..." aria-label="Search">
+              <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+            </div>
+          </form>
+          <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/mobiles}">Mobiles</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/electronics}">Electronics</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold" th:href="@{/gaming}">Gaming</a></li>
+            <li class="nav-item me-2"><a class="nav-link" th:href="@{/cart}"><i class="bi bi-bag"></i> <span class="badge bg-purple">0</span></a></li>
+            <li class="nav-item me-2"><a class="nav-link" th:href="@{/register}"><i class="bi bi-person-circle"></i> Sign in</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="gaming-header">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb text-white-50">
+            <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Gaming</li>
+          </ol>
+        </nav>
+        <h1 class="display-5 fw-bold mb-2">Gaming Zone</h1>
+        <p class="lead mb-0">Explore the latest consoles, games, and gaming accessories</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+      <div class="row">
+        <!-- Sidebar Filters -->
+        <aside class="col-lg-3">
+          <div class="filter-section">
+            <h6 class="filter-title">Categories</h6>
+            <div class="list-group list-group-flush">
+              <a class="list-group-item list-group-item-action border-0" href="#">All Gaming</a>
+              <a class="list-group-item list-group-item-action border-0" href="#">Consoles</a>
+              <a class="list-group-item list-group-item-action border-0" href="#">Games</a>
+              <a class="list-group-item list-group-item-action border-0" href="#">Accessories</a>
+              <a class="list-group-item list-group-item-action border-0" href="#">VR Headsets</a>
+            </div>
+          </div>
+          <div class="filter-section">
+            <h6 class="filter-title">Platforms</h6>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="ps5"><label class="form-check-label" for="ps5">PlayStation 5</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="xbox"><label class="form-check-label" for="xbox">Xbox Series X/S</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="switch"><label class="form-check-label" for="switch">Nintendo Switch</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="pc"><label class="form-check-label" for="pc">PC Gaming</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="vr"><label class="form-check-label" for="vr">VR Gaming</label></div>
+          </div>
+          <div class="filter-section">
+            <h6 class="filter-title">Price Range</h6>
+            <input type="range" class="form-range" min="0" max="1000" step="50" id="priceRange">
+            <div class="d-flex justify-content-between small text-muted"><span>$0</span><span>$1,000</span></div>
+          </div>
+          <div class="filter-section">
+            <h6 class="filter-title">Customer Rating</h6>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="rating5"><label class="form-check-label" for="rating5"><span class="rating-stars">★★★★★</span> 5 Stars</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="rating4"><label class="form-check-label" for="rating4"><span class="rating-stars">★★★★</span> 4 & Up</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="rating3"><label class="form-check-label" for="rating3"><span class="rating-stars">★★★</span> 3 & Up</label></div>
+          </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <section class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="mb-0">Gaming Products</h5>
+              <small class="text-muted">Showing 1-9 of 72 results</small>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <small class="text-muted">Sort by:</small>
+              <select class="form-select form-select-sm" style="width: auto;">
+                <option>Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Best Rating</option>
+                <option>Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- Product 1: PlayStation 5 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge">Featured</div>
+                <div id="gcarousel1" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel1" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel1" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel1" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=500&h=400&fit=crop" alt="PlayStation 5"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?w=500&h=400&fit=crop" alt="PS5 Console"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1486401899868-0e435ed85128?w=500&h=400&fit=crop" alt="PS5 Gaming"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel1" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel1" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Sony</div>
+                  <h6 class="fw-bold mb-1">PlayStation 5</h6>
+                  <div class="product-specs">Ultra HD • 825GB SSD • DualSense</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.9)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$499</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2001,name='PlayStation5',price=499)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 2: Xbox Series X -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#28a745;">Best Seller</div>
+                <div id="gcarousel2" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel2" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel2" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel2" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=500&h=400&fit=crop" alt="Xbox Series X"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1621259182008-c45f10b76c49?w=500&h=400&fit=crop" alt="Xbox Console"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?w=500&h=400&fit=crop" alt="Xbox Gaming"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel2" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel2" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Microsoft</div>
+                  <h6 class="fw-bold mb-1">Xbox Series X</h6>
+                  <div class="product-specs">4K Gaming • 1TB SSD • Game Pass</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.8)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$499</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2002,name='XboxSeriesX',price=499)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 3: Nintendo Switch OLED -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#dc3545;">Hot Deal</div>
+                <div id="gcarousel3" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel3" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel3" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel3" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=500&h=400&fit=crop" alt="Nintendo Switch"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1585861580165-8315f0edf1ac?w=500&h=400&fit=crop" alt="Switch OLED"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1585857296991-0c45c6d6ad1d?w=500&h=400&fit=crop" alt="Nintendo Gaming"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel3" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel3" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Nintendo</div>
+                  <h6 class="fw-bold mb-1">Nintendo Switch OLED</h6>
+                  <div class="product-specs">7" OLED Display • 64GB • Joy-Con</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.9)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$349</span><span class="original-price">$399</span><span class="discount-badge">13% OFF</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2003,name='SwitchOLED',price=349)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 4: Gaming Headset -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div id="gcarousel4" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel4" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel4" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel4" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1599669454699-248893623440?w=500&h=400&fit=crop" alt="Gaming Headset"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcf?w=500&h=400&fit=crop" alt="RGB Headset"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1545127398-14699f92334b?w=500&h=400&fit=crop" alt="Pro Headset"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel4" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel4" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">SteelSeries</div>
+                  <h6 class="fw-bold mb-1">Arctis Pro Wireless</h6>
+                  <div class="product-specs">Hi-Res Audio • Dual Wireless • RGB</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.8)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$329</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2004,name='ArctisPro',price=329)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 5: Gaming Keyboard -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#6f42c1;">New Arrival</div>
+                <div id="gcarousel5" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel5" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel5" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel5" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&h=400&fit=crop" alt="Gaming Keyboard"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&h=400&fit=crop" alt="RGB Keyboard"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=500&h=400&fit=crop" alt="Mechanical Keyboard"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel5" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel5" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Razer</div>
+                  <h6 class="fw-bold mb-1">BlackWidow V4 Pro</h6>
+                  <div class="product-specs">Mechanical • RGB • Wireless</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.7)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$229</span><span class="original-price">$259</span><span class="discount-badge">12% OFF</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2005,name='BlackWidowV4',price=229)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 6: Gaming Mouse -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div id="gcarousel6" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel6" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel6" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel6" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&h=400&fit=crop" alt="Gaming Mouse"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500&h=400&fit=crop" alt="Wireless Mouse"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1563297007-0686b7003af7?w=500&h=400&fit=crop" alt="Pro Mouse"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel6" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel6" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Logitech</div>
+                  <h6 class="fw-bold mb-1">G Pro X Superlight</h6>
+                  <div class="product-specs">25K Sensor • 63g • Wireless</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.9)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$159</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2006,name='GProSuperlight',price=159)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 7: VR Headset -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#28a745;">Best Value</div>
+                <div id="gcarousel7" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel7" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel7" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel7" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1617802690658-1173a812650d?w=500&h=400&fit=crop" alt="VR Headset"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=500&h=400&fit=crop" alt="Meta Quest"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1626379953822-baec19c3accd?w=500&h=400&fit=crop" alt="Virtual Reality"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel7" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel7" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Meta</div>
+                  <h6 class="fw-bold mb-1">Quest 3</h6>
+                  <div class="product-specs">128GB • MR Capable • Wireless</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.8)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$499</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2007,name='Quest3',price=499)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 8: Gaming Chair -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div id="gcarousel8" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel8" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel8" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel8" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500&h=400&fit=crop" alt="Gaming Chair"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1616534087843-3f53e6f53b69?w=500&h=400&fit=crop" alt="Ergonomic Chair"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500&h=400&fit=crop" alt="Pro Gaming Chair"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel8" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel8" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">Secretlab</div>
+                  <h6 class="fw-bold mb-1">Titan Evo 2022</h6>
+                  <div class="product-specs">4D Armrests • Memory Foam • Recline</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.9)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$549</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2008,name='TitanEvo',price=549)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 9: Gaming Monitor -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card product-card">
+                <div class="product-badge" style="background:#dc3545;">Hot Deal</div>
+                <div id="gcarousel9" class="carousel slide product-carousel" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#gcarousel9" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#gcarousel9" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#gcarousel9" data-bs-slide-to="2"></button>
+                  </div>
+                  <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&h=400&fit=crop" alt="Gaming Monitor"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500&h=400&fit=crop" alt="Curved Monitor"></div>
+                    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1567603532550-658d4163f5f4?w=500&h=400&fit=crop" alt="4K Monitor"></div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#gcarousel9" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#gcarousel9" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+                <div class="card-body">
+                  <div class="small text-muted">ASUS</div>
+                  <h6 class="fw-bold mb-1">ROG Swift PG279QM</h6>
+                  <div class="product-specs">27" • 240Hz • 1ms • G-SYNC</div>
+                  <div class="rating-stars mb-2">★★★★★ <span class="text-muted small">(4.8)</span></div>
+                  <div class="d-flex align-items-center mb-3"><span class="price-tag">$699</span><span class="original-price">$799</span><span class="discount-badge">13% OFF</span></div>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-add-cart flex-grow-1" th:href="@{/cart/add(productId=2009,name='ROGSwift',price=699)}"><i class="bi bi-cart-plus"></i> Add to Cart</a>
+                    <button class="btn btn-wishlist"><i class="bi bi-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Pagination -->
+          <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled"><a class="page-link">Previous</a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">4</a></li>
+              <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <h5 class="fw-bold">Sparkera Store</h5>
+            <p class="small text-white-50">Your ultimate destination for gaming gear and entertainment.</p>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h6>Quick Links</h6>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-white-50 text-decoration-none">About Us</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Contact</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Shipping Policy</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Returns</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h6>Follow Us</h6>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-white-50"><i class="bi bi-facebook fs-4"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-twitter fs-4"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-instagram fs-4"></i></a>
+              <a href="#" class="text-white-50"><i class="bi bi-youtube fs-4"></i></a>
+            </div>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center small text-white-50">© 2025 Sparkera Store. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
